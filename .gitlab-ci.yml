@@ -1,0 +1,15 @@
+image: oven/bun:alpine
+
+pages:
+  stage: deploy
+  script:
+    - bun install
+    - bun run build
+    - rm -rf public
+    - mv dist public
+  artifacts:
+    paths:
+      - public
+  only:
+    - main
+    - master
