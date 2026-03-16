@@ -1,0 +1,10 @@
+---
+const currentYear = new Date().getFullYear();
+interface Props {
+  name: string;
+}
+const { name } = Astro.props;
+---
+<footer class="mt-16 text-center w-full">
+  <p class="text-[13px] text-slate-400/80 font-medium">© {currentYear} {name}</p>
+</footer>

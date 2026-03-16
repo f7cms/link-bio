@@ -1,0 +1,9 @@
+{
+  "id": "main",
+  "items": [
+    { "title": "My Personal Site", "url": "#", "order": 1 },
+    { "title": "Portfolio", "url": "#", "order": 2 },
+    { "title": "My Minimal Workspace", "url": "#", "order": 3 },
+    { "title": "Work With Me", "url": "#", "order": 4 }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "main",
+  "items": [
+    { "platform": "dribbble", "url": "https://dribbble.com", "icon": "dribbble" },
+    { "platform": "x", "url": "https://x.com", "icon": "x" },
+    { "platform": "instagram", "url": "https://instagram.com", "icon": "instagram" },
+    { "platform": "youtube", "url": "https://youtube.com", "icon": "youtube" },
+    { "platform": "github", "url": "https://github.com", "icon": "github" },
+    { "platform": "gitlab", "url": "https://gitlab.com", "icon": "gitlab" },
+    { "platform": "email", "url": "mailto:example@example.com", "icon": "email" },
+    { "platform": "linkedin", "url": "https://linkedin.com", "icon": "linkedin" },
+    { "platform": "whatsapp", "url": "https://whatsapp.com", "icon": "whatsapp" },
+    { "platform": "telegram", "url": "https://telegram.org", "icon": "telegram" },
+    { "platform": "medium", "url": "https://medium.com", "icon": "medium" }
+  ]
+}

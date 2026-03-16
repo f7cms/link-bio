@@ -1,0 +1,104 @@
+{
+  "project": "LinkBioPage",
+  "version": "1.0.0",
+  "media": {
+    "provider": "r2"
+  },
+  "collections": [
+    {
+      "name": "profile",
+      "label": "Profile Info",
+      "folder": "src/content/profile",
+      "format": "json",
+      "fields": [
+        {
+          "name": "name",
+          "label": "Name",
+          "type": "string"
+        },
+        {
+          "name": "subtitle",
+          "label": "Subtitle / Bio",
+          "type": "text"
+        },
+        {
+          "name": "avatar",
+          "label": "Avatar Image Path",
+          "type": "image"
+        },
+        {
+          "name": "verified",
+          "label": "Is Verified?",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    {
+      "name": "socials",
+      "label": "Social Icons",
+      "folder": "src/content/socials",
+      "format": "json",
+      "fields": [
+        {
+          "name": "items",
+          "label": "Social Links",
+          "type": "list",
+          "field": {
+            "type": "object",
+            "fields": [
+              {
+                "name": "platform",
+                "label": "Platform",
+                "type": "string"
+              },
+              {
+                "name": "url",
+                "label": "URL",
+                "type": "string"
+              },
+              {
+                "name": "icon",
+                "label": "Icon Component Name",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "links",
+      "label": "Navigation Links",
+      "folder": "src/content/links",
+      "format": "json",
+      "fields": [
+        {
+          "name": "items",
+          "label": "Links",
+          "type": "list",
+          "field": {
+            "type": "object",
+            "fields": [
+              {
+                "name": "title",
+                "label": "Title",
+                "type": "string"
+              },
+              {
+                "name": "url",
+                "label": "URL",
+                "type": "string"
+              },
+              {
+                "name": "order",
+                "label": "Order",
+                "type": "number"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

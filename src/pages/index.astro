@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Profile from '../components/Profile.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import LinkCard from '../components/LinkCard.astro';
+import Footer from '../components/Footer.astro';
+
+import { getEntry } from 'astro:content';
+
+const profileEntry = await getEntry('profile', 'main');
+const socialsEntry = await getEntry('socials', 'socials');
+const linksEntry = await getEntry('links', 'links');
+
+if (!profileEntry || !socialsEntry || !linksEntry) {
+  throw new Error("Required content entries not found");
+}
+
+const { name, subtitle, avatar, verified } = profileEntry.data;
+const socialLinks = socialsEntry.data.items;
+const defaultLinks = linksEntry.data.items.sort((a, b) => (a.order || 0) - (b.order || 0));
+---
+
+<Layout title={`${name} | Links`}>
+  <Profile name={name} subtitle={subtitle} avatar={avatar} verified={verified} />
+  
+  <SocialLinks links={socialLinks} />
+
+  <div class="flex w-full max-w-[540px] flex-col items-center mt-10">
+    {defaultLinks.map(link => (
+      <LinkCard title={link.title} url={link.url} />
+    ))}
+  </div>
+
+  <Footer name={name} />
+</Layout>
