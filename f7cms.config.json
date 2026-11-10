@@ -1,6 +1,7 @@
 {
-  "project": "LinkBioPage",
-  "version": "1.0.0",
+  "schemaVersion": 1,
+  "siteType": "linkbio",
+  "siteName": "LinkBioPage",
   "media": {
     "provider": "r2"
   },
@@ -29,8 +30,7 @@
         {
           "name": "verified",
           "label": "Is Verified?",
-          "type": "boolean",
-          "default": true
+          "type": "boolean"
         }
       ]
     },
@@ -44,26 +44,23 @@
           "name": "items",
           "label": "Social Links",
           "type": "list",
-          "field": {
-            "type": "object",
-            "fields": [
-              {
-                "name": "platform",
-                "label": "Platform",
-                "type": "string"
-              },
-              {
-                "name": "url",
-                "label": "URL",
-                "type": "string"
-              },
-              {
-                "name": "icon",
-                "label": "Icon Component Name",
-                "type": "string"
-              }
-            ]
-          }
+          "fields": [
+            {
+              "name": "platform",
+              "label": "Platform",
+              "type": "string"
+            },
+            {
+              "name": "url",
+              "label": "URL",
+              "type": "string"
+            },
+            {
+              "name": "icon",
+              "label": "Icon Component Name",
+              "type": "string"
+            }
+          ]
         }
       ]
     },
@@ -77,26 +74,23 @@
           "name": "items",
           "label": "Links",
           "type": "list",
-          "field": {
-            "type": "object",
-            "fields": [
-              {
-                "name": "title",
-                "label": "Title",
-                "type": "string"
-              },
-              {
-                "name": "url",
-                "label": "URL",
-                "type": "string"
-              },
-              {
-                "name": "order",
-                "label": "Order",
-                "type": "number"
-              }
-            ]
-          }
+          "fields": [
+            {
+              "name": "title",
+              "label": "Title",
+              "type": "string"
+            },
+            {
+              "name": "url",
+              "label": "URL",
+              "type": "string"
+            },
+            {
+              "name": "order",
+              "label": "Order",
+              "type": "number"
+            }
+          ]
         }
       ]
     }
