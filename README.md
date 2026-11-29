@@ -2,6 +2,8 @@
 
 A modern, fast, and minimalist "Link in Bio" page built with **Astro**, **Tailwind CSS v4**, **DaisyUI v5**, and **Bun**. 
 
+**Live demo:** [f7cms.github.io/link-bio](https://f7cms.github.io/link-bio/)
+
 This project is completely decoupled from `node/npm` ecosystems and strictly uses `bun` for dependency management and scripts. It integrates with **f7cms** for easy content management via local JSON collections and Zod schemas.
 
 ## Features
