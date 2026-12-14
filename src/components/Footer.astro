@@ -6,5 +6,11 @@ interface Props {
 const { name } = Astro.props;
 ---
 <footer class="mt-16 text-center w-full">
-  <p class="text-[13px] text-slate-400/80 font-medium">© {currentYear} {name}</p>
+  <p class="text-[13px] text-slate-400/80 font-medium">
+    © {currentYear} {name} · Made with <a
+      href="https://f7cms.com/?ref=link-bio"
+      target="_blank"
+      rel="nofollow noopener"
+      class="underline-offset-2 hover:underline">F7CMS</a>
+  </p>
 </footer>
