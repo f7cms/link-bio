@@ -1,0 +1,251 @@
+{
+  "$schema": "https://f7cms.github.io/schema/v1.json",
+  "schemaVersion": 1,
+  "siteType": "linkbio",
+  "siteName": "Link Bio",
+  "media": {
+    "provider": "repo"
+  },
+  "collections": [
+    {
+      "name": "page",
+      "label": "Page",
+      "files": [
+        {
+          "name": "profile",
+          "label": "Profile",
+          "file": "src/content/profile.json",
+          "format": "json",
+          "fields": [
+            {
+              "name": "name",
+              "label": "Name",
+              "type": "string"
+            },
+            {
+              "name": "bio",
+              "label": "Bio",
+              "type": "text"
+            },
+            {
+              "name": "avatar",
+              "label": "Profile picture",
+              "type": "image"
+            },
+            {
+              "name": "verified",
+              "label": "Show the verified badge",
+              "type": "boolean"
+            },
+            {
+              "name": "location",
+              "label": "Location",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "label": "Main button",
+              "type": "object",
+              "description": "The one button every visitor sees: at the bottom of the screen on phones, under your bio on computers. Leave the label empty for none.",
+              "fields": [
+                {
+                  "name": "label",
+                  "label": "Label",
+                  "type": "string"
+                },
+                {
+                  "name": "url",
+                  "label": "Link",
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "name": "theme",
+              "label": "Look",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "mode",
+                  "label": "Colour mode",
+                  "type": "select",
+                  "options": [
+                    {
+                      "value": "auto",
+                      "label": "Follow the visitor's device"
+                    },
+                    {
+                      "value": "light",
+                      "label": "Light"
+                    },
+                    {
+                      "value": "dark",
+                      "label": "Dark"
+                    }
+                  ]
+                },
+                {
+                  "name": "accent",
+                  "label": "Accent colour",
+                  "type": "string",
+                  "description": "A hex colour such as #1d9bf0."
+                },
+                {
+                  "name": "pattern",
+                  "label": "Background",
+                  "type": "select",
+                  "options": [
+                    {
+                      "value": "dots",
+                      "label": "Dots"
+                    },
+                    {
+                      "value": "grid",
+                      "label": "Grid"
+                    },
+                    {
+                      "value": "waves",
+                      "label": "Soft glow"
+                    },
+                    {
+                      "value": "none",
+                      "label": "Plain"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "cards",
+          "label": "Cards",
+          "file": "src/content/cards.json",
+          "format": "json",
+          "fields": [
+            {
+              "name": "items",
+              "label": "Cards",
+              "type": "list",
+              "fields": [
+                {
+                  "name": "url",
+                  "label": "Link",
+                  "type": "string",
+                  "description": "Paste any link: a social profile, a YouTube video, a Spotify song or playlist, a website, or an email address. The card takes its shape from it."
+                },
+                {
+                  "name": "title",
+                  "label": "Title",
+                  "type": "string",
+                  "description": "Optional. Links, videos and Spotify cards read their title from the link when this is empty."
+                },
+                {
+                  "name": "text",
+                  "label": "Text",
+                  "type": "text",
+                  "description": "A short line under the title, the body of a text card, or the place name of a map card."
+                },
+                {
+                  "name": "image",
+                  "label": "Image",
+                  "type": "image",
+                  "description": "Optional. A picture card, or a cover that replaces a link's own preview."
+                },
+                {
+                  "name": "type",
+                  "label": "Card type",
+                  "type": "select",
+                  "options": [
+                    {
+                      "value": "auto",
+                      "label": "Auto (from the link)"
+                    },
+                    {
+                      "value": "link",
+                      "label": "Link"
+                    },
+                    {
+                      "value": "social",
+                      "label": "Social icon"
+                    },
+                    {
+                      "value": "image",
+                      "label": "Image"
+                    },
+                    {
+                      "value": "youtube",
+                      "label": "YouTube video"
+                    },
+                    {
+                      "value": "spotify",
+                      "label": "Spotify"
+                    },
+                    {
+                      "value": "map",
+                      "label": "Map"
+                    },
+                    {
+                      "value": "text",
+                      "label": "Text"
+                    },
+                    {
+                      "value": "heading",
+                      "label": "Section heading"
+                    },
+                    {
+                      "value": "email",
+                      "label": "Email"
+                    },
+                    {
+                      "value": "latest",
+                      "label": "Latest from a channel or blog"
+                    }
+                  ],
+                  "description": "Auto fits most cards. Choose Map, Latest or Heading for cards a link alone cannot describe."
+                },
+                {
+                  "name": "size",
+                  "label": "Size",
+                  "type": "select",
+                  "options": [
+                    {
+                      "value": "auto",
+                      "label": "Auto"
+                    },
+                    {
+                      "value": "1x1",
+                      "label": "Small square"
+                    },
+                    {
+                      "value": "2x1",
+                      "label": "Small wide"
+                    },
+                    {
+                      "value": "2x2",
+                      "label": "Large square"
+                    },
+                    {
+                      "value": "4x1",
+                      "label": "Full width"
+                    },
+                    {
+                      "value": "4x2",
+                      "label": "Full width, tall"
+                    }
+                  ]
+                },
+                {
+                  "name": "tab",
+                  "label": "Tab",
+                  "type": "string",
+                  "description": "Optional. Cards with the same tab name are grouped under a button above the grid. Leave every card empty for no tabs."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

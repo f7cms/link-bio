@@ -1,0 +1,38 @@
+{
+  "items": [
+    { "url": "https://instagram.com/instagram" },
+    { "url": "https://www.youtube.com/@GitHub" },
+    { "url": "https://x.com/github" },
+    { "url": "https://www.linkedin.com/company/github" },
+    {
+      "url": "https://astro.build",
+      "title": "My portfolio",
+      "text": "Selected work from the last five years",
+      "size": "4x2"
+    },
+    { "url": "https://www.youtube.com/watch?v=3oTseMO_-yI", "tab": "Videos" },
+    {
+      "type": "latest",
+      "url": "https://www.youtube.com/@GitHub",
+      "title": "Latest video",
+      "size": "2x2",
+      "tab": "Videos"
+    },
+    {
+      "title": "Open for projects",
+      "text": "Taking on two new clients in January. Design systems, product UI and brand refreshes."
+    },
+    { "title": "Listen & visit" },
+    { "url": "https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M", "tab": "Music" },
+    { "type": "map", "text": "Kadıköy, Istanbul" },
+    {
+      "image": "/images/link-bio/shared/sample-photo.svg",
+      "title": "Golden hour series",
+      "url": "https://unsplash.com",
+      "type": "image",
+      "tab": "Photos"
+    },
+    { "url": "https://github.com/github", "title": "Open source", "type": "link", "size": "2x2" },
+    { "url": "hello@example.com" }
+  ]
+}

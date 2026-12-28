@@ -1,0 +1,73 @@
+---
+import Icon from './Icon.astro';
+
+type Props = { tabs: string[] };
+
+const { tabs } = Astro.props;
+---
+
+{
+  tabs.length > 0 && (
+    <nav class="tabs" aria-label="Sections">
+      <button type="button" class="tab" data-tab-filter="" aria-pressed="true" aria-label="All">
+        <Icon name="home" size={16} />
+      </button>
+      {tabs.map((tab) => (
+        <button type="button" class="tab" data-tab-filter={tab} aria-pressed="false">
+          {tab}
+        </button>
+      ))}
+    </nav>
+  )
+}
+
+<style>
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin: 0 -16px 16px;
+    padding: 2px 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease,
+      transform 0.15s ease;
+  }
+
+  .tab:active {
+    transform: scale(0.95);
+  }
+
+  .tab[aria-pressed='true'] {
+    border-color: transparent;
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  @media (min-width: 960px) {
+    .tabs {
+      margin: 0 0 16px;
+      padding: 2px 0;
+    }
+  }
+</style>

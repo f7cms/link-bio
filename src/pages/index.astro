@@ -1,0 +1,188 @@
+---
+import Footer from '../components/Footer.astro';
+import Grid from '../components/Grid.astro';
+import Profile from '../components/Profile.astro';
+import Tabs from '../components/Tabs.astro';
+import Layout from '../layouts/Layout.astro';
+import { pageCards } from '../lib/cards';
+import { profile } from '../lib/content';
+import { withBase } from '../lib/withBase';
+
+const resolved = await pageCards();
+const tabs = [...new Set(resolved.map((card) => card.tab).filter(Boolean))];
+const title = profile.name || 'Links';
+const description = profile.bio || `Links from ${title}`;
+---
+
+<Layout profile={profile} title={title} description={description} image={profile.avatar ? withBase(profile.avatar) : undefined}>
+  <div class:list={['page', profile.action.label && 'has-dock']}>
+    <Profile profile={profile} />
+    <main>
+      <Tabs tabs={tabs} />
+      <Grid cards={resolved} />
+    </main>
+    <Footer name={profile.name} />
+  </div>
+</Layout>
+
+<style>
+  /* The footer belongs to the whole page: centred under both columns, and at the bottom of the screen when the
+     content is shorter than the screen (it is not fixed, so it never covers a card). */
+  .page {
+    display: flex;
+    flex-direction: column;
+    width: min(100%, 560px);
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: calc(24px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 24px
+      max(16px, env(safe-area-inset-left));
+  }
+
+  .page.has-dock {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+
+  main {
+    margin: 24px 0 40px;
+  }
+
+  .page > :global(footer) {
+    margin-top: auto;
+  }
+
+  @media (min-width: 960px) {
+    .page {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      grid-template-rows: 1fr auto;
+      column-gap: 56px;
+      align-items: start;
+      width: min(100%, 1240px);
+      padding: 48px 40px 28px;
+    }
+
+    .page.has-dock {
+      padding-bottom: 28px;
+    }
+
+    main {
+      margin: 0 0 48px;
+    }
+
+    .page > :global(footer) {
+      grid-column: 1 / -1;
+      align-self: end;
+    }
+  }
+</style>
+
+<script>
+  // Tabs: show only the cards of the chosen section; "All" shows every card.
+  const tabButtons = document.querySelectorAll<HTMLButtonElement>('[data-tab-filter]');
+  const cardItems = document.querySelectorAll<HTMLElement>('.grid > li');
+  tabButtons.forEach((button) =>
+    button.addEventListener('click', () => {
+      const tab = button.dataset.tabFilter ?? '';
+      tabButtons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+      cardItems.forEach((card) => {
+        card.hidden = tab !== '' && card.dataset.tab !== tab;
+      });
+    }),
+  );
+
+  // Videos and players load only when asked for: the page stays fast and no third-party request happens before.
+  const loadFrame = (media: HTMLElement, src: string, title: string) => {
+    const frame = document.createElement('iframe');
+    frame.src = src;
+    frame.title = title;
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write';
+    frame.allowFullscreen = true;
+    media.append(frame);
+    media.classList.add('playing');
+  };
+
+  type SpotifyController = { play: () => void; addListener: (event: string, fn: () => void) => void };
+  type SpotifyApi = {
+    createController: (
+      element: HTMLElement,
+      options: { uri: string; width: string; height: number },
+      callback: (controller: SpotifyController) => void,
+    ) => void;
+  };
+  let spotifyApi: Promise<SpotifyApi> | undefined;
+  const loadSpotifyApi = () =>
+    (spotifyApi ??= new Promise<SpotifyApi>((resolve, reject) => {
+      (window as unknown as { onSpotifyIframeApiReady: (api: SpotifyApi) => void }).onSpotifyIframeApiReady = resolve;
+      const script = document.createElement('script');
+      script.src = 'https://open.spotify.com/embed/iframe-api/v1';
+      script.async = true;
+      script.onerror = reject;
+      document.head.append(script);
+    }));
+
+  // Spotify's iFrame API lets the player start right away, so one tap plays instead of two. If the API cannot load,
+  // the plain embed is used and the visitor presses Spotify's own play button.
+  const playSpotify = async (media: HTMLElement) => {
+    const uri = media.dataset.spotify ?? '';
+    const [, kind, id] = uri.split(':');
+    const height = media.clientHeight < 152 ? 80 : media.clientHeight;
+    try {
+      const api = await loadSpotifyApi();
+      // The player is built in a hidden layer and shown once it is ready, so the card never flashes empty.
+      const layer = document.createElement('div');
+      layer.className = 'player';
+      const slot = document.createElement('div');
+      layer.append(slot);
+      media.append(layer);
+      const show = () => media.classList.add('playing');
+      setTimeout(show, 4000);
+      api.createController(slot, { uri, width: '100%', height }, (controller) => {
+        controller.addListener('ready', () => {
+          show();
+          controller.play();
+        });
+      });
+    } catch {
+      loadFrame(media, `https://open.spotify.com/embed/${kind}/${id}`, 'Spotify');
+    }
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('[data-play]').forEach((button) =>
+    button.addEventListener('click', () => {
+      const spotify = button.closest<HTMLElement>('[data-spotify]');
+      if (spotify) {
+        playSpotify(spotify);
+        return;
+      }
+      const media = button.closest<HTMLElement>('[data-embed]');
+      if (media?.dataset.embed) loadFrame(media, media.dataset.embed, media.dataset.embedTitle ?? '');
+    }),
+  );
+
+  const flash = (target: Element | null, message: string) => {
+    if (!target) return;
+    target.textContent = message;
+    setTimeout(() => (target.textContent = ''), 1800);
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) =>
+    button.addEventListener('click', async () => {
+      const address = button.dataset.copy ?? '';
+      try {
+        await navigator.clipboard.writeText(address);
+        flash(button.querySelector('.toast'), 'Copied');
+      } catch {
+        location.href = `mailto:${address}`;
+      }
+    }),
+  );
+
+  document.querySelector<HTMLButtonElement>('[data-share]')?.addEventListener('click', async () => {
+    const data = { title: document.title, url: location.href };
+    if (navigator.share) {
+      await navigator.share(data).catch(() => undefined);
+      return;
+    }
+    await navigator.clipboard.writeText(location.href).catch(() => undefined);
+  });
+</script>

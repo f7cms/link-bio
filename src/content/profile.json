@@ -1,0 +1,16 @@
+{
+  "name": "Deniz Aydın",
+  "bio": "Product designer and weekend photographer. I write about design systems and share what I learn along the way.",
+  "avatar": "/images/link-bio/shared/avatar.svg",
+  "verified": true,
+  "location": "Istanbul",
+  "action": {
+    "label": "Book a design review",
+    "url": "https://cal.com"
+  },
+  "theme": {
+    "mode": "auto",
+    "accent": "#1d9bf0",
+    "pattern": "dots"
+  }
+}

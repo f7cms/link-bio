@@ -1,0 +1,132 @@
+@import '@fontsource-variable/bricolage-grotesque';
+
+:root {
+  --accent: #1d9bf0;
+  --bg: #f6f5f2;
+  --surface: #ffffff;
+  --surface-2: #f1f0ec;
+  --text: #16161a;
+  --muted: #6b6b76;
+  --line: rgb(22 22 26 / 0.08);
+  --shadow: 0 1px 2px rgb(22 22 26 / 0.04), 0 8px 24px -12px rgb(22 22 26 / 0.18);
+  --pattern-ink: rgb(22 22 26 / 0.07);
+  --radius: 22px;
+  --gap: 12px;
+  /* Type and controls set over photographs, players and the accent: the same in light and dark mode. */
+  /* "Verified" reads the same on every site: the familiar social-network blue, not the owner's accent. */
+  --verified: #1d9bf0;
+  --on-media: #fafaf9;
+  --on-media-soft: rgb(250 250 249 / 0.78);
+  --on-media-ink: #18181b;
+  --chip: rgb(250 250 249 / 0.92);
+  --scrim: rgb(9 9 11 / 0.7);
+  --scrim-clear: rgb(9 9 11 / 0);
+  --player: #09090b;
+  --shadow-float: 0 10px 30px -8px rgb(9 9 11 / 0.5);
+  --shadow-pin: 0 4px 12px rgb(9 9 11 / 0.35);
+  --display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --body: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light;
+}
+
+:root[data-mode='dark'] {
+  --bg: #0e0e12;
+  --surface: #18181e;
+  --surface-2: #22222a;
+  --text: #f3f3f6;
+  --muted: #9d9daa;
+  --line: rgb(255 255 255 / 0.08);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 30px -14px rgb(0 0 0 / 0.7);
+  --pattern-ink: rgb(255 255 255 / 0.06);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-mode='auto'] {
+    --bg: #0e0e12;
+    --surface: #18181e;
+    --surface-2: #22222a;
+    --text: #f3f3f6;
+    --muted: #9d9daa;
+    --line: rgb(255 255 255 / 0.08);
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 30px -14px rgb(0 0 0 / 0.7);
+    --pattern-ink: rgb(255 255 255 / 0.06);
+    color-scheme: dark;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+body[data-pattern='dots'] {
+  background-image: radial-gradient(var(--pattern-ink) 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+
+body[data-pattern='grid'] {
+  background-image:
+    linear-gradient(var(--pattern-ink) 1px, transparent 1px),
+    linear-gradient(90deg, var(--pattern-ink) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+body[data-pattern='waves'] {
+  background-image: radial-gradient(
+    120% 60% at 50% 0%,
+    color-mix(in srgb, var(--accent) 18%, transparent),
+    transparent 70%
+  );
+  background-attachment: fixed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

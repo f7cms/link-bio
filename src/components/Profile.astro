@@ -1,0 +1,217 @@
+---
+import type { Profile } from '../lib/content';
+import { isHttpUrl } from '../lib/remote';
+import { withBase } from '../lib/withBase';
+import Icon from './Icon.astro';
+
+type Props = { profile: Profile };
+
+const { profile } = Astro.props;
+const hasAction = Boolean(profile.action.label && isHttpUrl(profile.action.url));
+---
+
+<header class="profile">
+  {
+    profile.avatar && (
+      <img class="avatar" src={withBase(profile.avatar)} alt="" width="112" height="112" fetchpriority="high" />
+    )
+  }
+  <h1 class="name">
+    {profile.name}
+    {
+      profile.verified && (
+        <span class="verified" title="Verified">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path
+              class="seal"
+              d="M12 1.8l2.5 1.8 3.1-.1 1 2.9 2.5 1.8-.9 3 .9 2.9-2.5 1.8-1 2.9-3.1-.1L12 20.6l-2.5-1.9-3.1.1-1-2.9-2.5-1.8.9-2.9-.9-3 2.5-1.8 1-2.9 3.1.1z"
+            />
+            <path class="tick" d="m8.2 11.6 2.6 2.6 5-5.2" />
+          </svg>
+          <span class="sr-only">Verified</span>
+        </span>
+      )
+    }
+  </h1>
+  {
+    profile.location && (
+      <p class="location">
+        <Icon name="pin" size={15} />
+        {profile.location}
+      </p>
+    )
+  }
+  {profile.bio && <p class="bio">{profile.bio}</p>}
+  <div class="actions">
+    {
+      hasAction && (
+        <a class="primary" href={profile.action.url} target="_blank" rel="noopener">
+          {profile.action.label}
+          <Icon name="arrow" size={16} />
+        </a>
+      )
+    }
+    <button class="share" type="button" data-share aria-label="Share this page">
+      <Icon name="share" size={18} />
+    </button>
+  </div>
+</header>
+
+{
+  hasAction && (
+    <div class="dock">
+      <a class="primary" href={profile.action.url} target="_blank" rel="noopener">
+        {profile.action.label}
+        <Icon name="arrow" size={16} />
+      </a>
+    </div>
+  )
+}
+
+<style>
+  .profile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 8px 4px 4px;
+  }
+
+  .avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow:
+      0 0 0 4px var(--surface),
+      var(--shadow);
+    margin-bottom: 8px;
+  }
+
+  .name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(1.9rem, 6vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+
+  .verified {
+    display: inline-flex;
+  }
+
+  .verified .seal {
+    fill: var(--verified);
+  }
+
+  .verified .tick {
+    fill: none;
+    stroke: var(--on-media);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .location {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .bio {
+    margin: 2px 0 0;
+    max-width: 34ch;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  .actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: var(--text);
+    color: var(--bg);
+    font-weight: 600;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s ease;
+  }
+
+  .primary:active {
+    transform: scale(0.97);
+  }
+
+  .share {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--surface);
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+
+  .share:active {
+    transform: scale(0.94);
+  }
+
+  /* On phones the main action sits in the thumb zone, docked above the bottom edge. */
+  .actions .primary {
+    display: none;
+  }
+
+  .dock {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(transparent, var(--bg) 45%);
+    pointer-events: none;
+  }
+
+  .dock .primary {
+    width: min(100%, 420px);
+    pointer-events: auto;
+  }
+
+  @media (min-width: 960px) {
+    .profile {
+      position: sticky;
+      top: 48px;
+      padding-top: 0;
+    }
+
+    .avatar {
+      width: 128px;
+      height: 128px;
+    }
+
+    .actions .primary {
+      display: inline-flex;
+    }
+
+    .dock {
+      display: none;
+    }
+  }
+</style>
