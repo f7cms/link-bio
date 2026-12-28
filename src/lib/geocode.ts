@@ -94,6 +94,71 @@ export const staticMap = async (place: Place): Promise<string | undefined> => {
   }
 };
 
+const GOOGLE_HOST = /^(?:www\.|maps\.)?google\.[a-z]{2,3}(?:\.[a-z]{2})?$/;
+
+/** A link copied from Google Maps: a share link (`maps.app.goo.gl/…`, `goo.gl/maps/…`) or a `google.com/maps/…` page. */
+export const isGoogleMapsUrl = (value: string): boolean => {
+  try {
+    const { hostname, pathname } = new URL(value.trim());
+    const host = hostname.toLowerCase();
+    if (host === 'maps.app.goo.gl') return true;
+    if (host === 'goo.gl') return pathname.startsWith('/maps');
+    if (host.startsWith('maps.google.')) return GOOGLE_HOST.test(host);
+    return GOOGLE_HOST.test(host) && pathname.startsWith('/maps');
+  } catch {
+    return false;
+  }
+};
+
+const isShareLink = (url: URL) => url.hostname === 'maps.app.goo.gl' || url.hostname === 'goo.gl';
+
+/** Where a share link points: its redirects are read one at a time, so a consent page further on never matters. */
+const expand = async (link: string): Promise<URL | null> => {
+  let url = new URL(link.trim());
+  for (let hop = 0; hop < 3 && isShareLink(url); hop++) {
+    try {
+      const response = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(8000) });
+      const next = response.headers.get('location');
+      if (!next) return null;
+      url = new URL(next, url);
+    } catch {
+      return null;
+    }
+  }
+  return isShareLink(url) ? null : url;
+};
+
+type SharedPlace = { name?: string; place: Place | null };
+const mapsCache = new Map<string, Promise<SharedPlace | null>>();
+
+const PIN = /!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/;
+const VIEW = /@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/;
+const PLACE_NAME = /\/maps\/place\/([^/@]+)/;
+
+/**
+ * The place a Google Maps link shows, read from the link itself at build time: its pin (or the map's centre) and the
+ * name Google gives it. Share links are expanded first. Null when nothing can be read.
+ */
+export const readGoogleMapsLink = async (link: string): Promise<SharedPlace | null> => {
+  const cache = mapsCache.get(link);
+  if (cache) return cache;
+  const job = (async () => {
+    const url = await expand(link);
+    if (!url) return null;
+    const text = decodeURIComponent(url.pathname + url.hash);
+    const pin = PIN.exec(text) ?? VIEW.exec(text);
+    const name = PLACE_NAME.exec(url.pathname)?.[1];
+    const query = url.searchParams.get('query') ?? url.searchParams.get('q') ?? '';
+    const decodedName = name ? decodeURIComponent(name.replace(/\+/g, ' ')) : undefined;
+    const place = pin
+      ? { lat: Number(pin[1]), lon: Number(pin[2]) }
+      : await findPlace(decodedName ?? query);
+    return { name: decodedName ?? (COORDINATES.test(query) ? undefined : query || undefined), place };
+  })();
+  mapsCache.set(link, job);
+  return job;
+};
+
 /** Google Maps' documented, key-free search link: on phones it opens the Maps app. */
 export const mapLinkUrl = (query: string, place: Place | null): string => {
   const target = COORDINATES.test(query) && place ? `${place.lat},${place.lon}` : query;

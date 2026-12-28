@@ -144,7 +144,7 @@
                   "name": "text",
                   "label": "Text",
                   "type": "text",
-                  "description": "A short line under the title, the body of a text card, or the place name of a map card."
+                  "description": "A short line under the title, the body of a text card, or the place of a map card (a name, coordinates or a Google Maps link)."
                 },
                 {
                   "name": "image",

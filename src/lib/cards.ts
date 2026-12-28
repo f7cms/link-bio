@@ -1,7 +1,7 @@
 import { cards, type CardContent, type CardSize } from './content';
 import { latestItem } from './feed';
 import { remoteImage } from './images';
-import { findPlace, mapLinkUrl, staticMap } from './geocode';
+import { findPlace, isGoogleMapsUrl, mapLinkUrl, readGoogleMapsLink, staticMap } from './geocode';
 import { spotifyUriOf, youtubeIdOf } from './media';
 import { isSocialUrl, platformOf, readableOnWhite, type Platform } from './platforms';
 import { isHttpUrl } from './remote';
@@ -13,7 +13,7 @@ type Base = { size: CardSize | 'full'; tab: string };
 export type Card = Base &
   (
     | { kind: 'link'; url: string; title: string; description?: string; image?: string; icon?: string; host: string }
-    | { kind: 'social'; url: string; label: string; platform: Platform }
+    | { kind: 'social'; url: string; label: string; title?: string; platform: Platform }
     | { kind: 'image'; image: string; title: string; url?: string }
     | { kind: 'youtube'; id: string; title: string; thumbnail?: string; url: string }
     | { kind: 'spotify'; uri: string; url: string; title: string; image?: string; color: string; logo?: string }
@@ -53,8 +53,8 @@ type Kind = Exclude<CardContent['type'], 'auto'>;
 
 /**
  * "Paste a link, get a card": the kind an "auto" card takes. A video or Spotify URL plays in place, a known social
- * platform becomes a brand tile, an email address a copy card; any other URL a link with its preview. Without a URL,
- * words make a text card and a lone title a section heading.
+ * platform becomes a brand tile, a Google Maps link a map, an email address a copy card; any other URL a link with its
+ * preview. Without a URL, words make a text card and a lone title a section heading.
  */
 const kindOf = (card: CardContent): Kind => {
   if (card.type !== 'auto') return card.type;
@@ -63,6 +63,7 @@ const kindOf = (card: CardContent): Kind => {
   if (isHttpUrl(url)) {
     if (youtubeIdOf(url)) return 'youtube';
     if (spotifyUriOf(url)) return 'spotify';
+    if (isGoogleMapsUrl(url)) return 'map';
     if (isSocialUrl(url)) return 'social';
     return 'link';
   }
@@ -102,7 +103,7 @@ const resolveCard = async (content: CardContent): Promise<Card | null> => {
     case 'social': {
       if (!isHttpUrl(card.url)) return null;
       const platform = platformOf(card.url);
-      return { ...base, kind: 'social', url: card.url, platform, label: card.title || platform.name };
+      return { ...base, kind: 'social', url: card.url, platform, label: card.title || platform.name, title: card.title };
     }
     case 'image': {
       if (!card.image) return null;
@@ -141,6 +142,19 @@ const resolveCard = async (content: CardContent): Promise<Card | null> => {
       };
     }
     case 'map': {
+      // A link copied from Google Maps (in `url` or `text`) keeps its exact pin and opens as it was shared.
+      const link = [card.url, card.text].find((value) => value && isGoogleMapsUrl(value));
+      if (link) {
+        const shared = await readGoogleMapsLink(link);
+        const place = shared?.place ?? null;
+        return {
+          ...base,
+          kind: 'map',
+          label: card.title || shared?.name || 'Google Maps',
+          image: place ? await staticMap(place) : undefined,
+          url: link.trim(),
+        };
+      }
       const query = card.text || card.title;
       if (!query) return null;
       const place = await findPlace(query);

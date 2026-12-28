@@ -8,7 +8,7 @@ deployed to GitHub Pages.
 ## Features
 
 - **Paste a link, get a card.** A YouTube link becomes a video, a Spotify link a player, a social profile a brand
-  tile, an email address a copy button, any other link a card with its own preview picture.
+  tile, a Google Maps link a map, an email address a copy button, any other link a card with its own preview picture.
 - **Bento grid.** Five card sizes on a 4-column grid (8 on wide screens). Leave the size on Auto and each card picks
   one that fits.
 - **Plays in place.** Videos and songs play inside the card. Nothing loads from YouTube or Spotify until the visitor
@@ -51,11 +51,15 @@ A few cards need their type spelled out:
 
 ```json
 { "type": "map", "text": "Kadıköy, Istanbul" }
+{ "url": "https://maps.app.goo.gl/…" }
 { "type": "latest", "url": "https://www.youtube.com/@channel", "title": "Latest video" }
 { "title": "Listen & visit" }
 ```
 
-The last one, a title with nothing else, is a section heading.
+A map card takes a place name, coordinates (`41.01, 28.97`) or a link copied from Google Maps; a Google Maps link
+keeps its exact pin and opens as shared. The last one, a title with nothing else, is a section heading.
+
+Social tiles show only the platform's logo. On a wider size, a `title` appears next to it.
 
 A `latest` card updates when the site is rebuilt. The deploy workflow rebuilds once a day when the page has one.
 

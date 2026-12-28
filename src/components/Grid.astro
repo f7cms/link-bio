@@ -57,7 +57,7 @@ const isWide = (size: Card['size']) => size !== '1x1';
               ) : (
                 <span class="initial">{card.label.slice(0, 1).toUpperCase()}</span>
               )}
-              {isWide(card.size) && <span class="title">{card.label}</span>}
+              {isWide(card.size) && card.title && <span class="title">{card.title}</span>}
             </a>
           )}
 
