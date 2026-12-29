@@ -2,6 +2,10 @@
 
 F7CMS shows the notes between your site's version and the new one before you update.
 
+## 2.2.2 — 2026-12-29
+
+- The verified badge stays right after the last word of your name, also when a long name wraps onto two lines.
+
 ## 2.2.1 — 2026-12-29
 
 - YouTube Music cards are big by default, like the editor shows: the cover fills the card and the player takes its
