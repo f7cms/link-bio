@@ -99,6 +99,10 @@ const description = profile.bio || `Links from ${title}`;
     frame.allowFullscreen = true;
     media.append(frame);
     media.classList.add('playing');
+    // YouTube's player needs room to be seen (YouTube asks for at least 200 px each way): a small card opens up to a
+    // two-row, half-width card while it plays. Spotify brings its own compact player and stays as it is.
+    const card = media.closest<HTMLElement>('.card');
+    if (card && !media.hasAttribute('data-spotify') && card.dataset.size !== '4x2') card.dataset.size = '4x2';
   };
 
   type SpotifyController = { play: () => void; addListener: (event: string, fn: () => void) => void };

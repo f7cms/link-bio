@@ -21,12 +21,15 @@ const LINKEDIN_PATH =
 // icon set to drop their logo, so `color` keeps the tile on-brand even when the icon is missing.
 const KNOWN: Known[] = [
   { name: 'Instagram', icon: 'Instagram', hosts: ['instagram.com'] },
+  // Before YouTube: music.youtube.com is a YouTube host too.
+  { name: 'YouTube Music', icon: 'Youtubemusic', hosts: ['music.youtube.com'] },
   { name: 'YouTube', icon: 'Youtube', hosts: ['youtube.com', 'youtu.be', 'm.youtube.com'] },
   { name: 'X', icon: 'X', hosts: ['x.com', 'twitter.com'] },
   { name: 'TikTok', icon: 'Tiktok', hosts: ['tiktok.com'] },
   { name: 'Facebook', icon: 'Facebook', hosts: ['facebook.com', 'fb.com'] },
   { name: 'LinkedIn', icon: 'Linkedin', color: '#0a66c2', path: LINKEDIN_PATH, hosts: ['linkedin.com'] },
   { name: 'GitHub', icon: 'Github', hosts: ['github.com'] },
+  { name: 'GitLab', icon: 'Gitlab', hosts: ['gitlab.com'] },
   { name: 'Threads', icon: 'Threads', hosts: ['threads.net', 'threads.com'] },
   { name: 'Bluesky', icon: 'Bluesky', hosts: ['bsky.app'] },
   { name: 'Twitch', icon: 'Twitch', hosts: ['twitch.tv'] },
@@ -47,7 +50,21 @@ const KNOWN: Known[] = [
   { name: 'Buy Me a Coffee', icon: 'Buymeacoffee', hosts: ['buymeacoffee.com'] },
   { name: 'Vimeo', icon: 'Vimeo', hosts: ['vimeo.com'] },
   { name: 'Etsy', icon: 'Etsy', hosts: ['etsy.com'] },
-  { name: 'Mastodon', icon: 'Mastodon', hosts: ['mastodon.social'] },
+  {
+    name: 'Mastodon',
+    icon: 'Mastodon',
+    hosts: [
+      'mastodon.social',
+      'mastodon.online',
+      'mastodon.world',
+      'mstdn.social',
+      'mas.to',
+      'fosstodon.org',
+      'hachyderm.io',
+      'infosec.exchange',
+      'techhub.social',
+    ],
+  },
 ];
 
 type SimpleIcon = { title: string; hex: string; path: string };
@@ -55,9 +72,13 @@ const iconSet = icons as unknown as Record<string, SimpleIcon | undefined>;
 
 const matches = (host: string, candidate: string): boolean => host === candidate || host.endsWith(`.${candidate}`);
 
+// Mastodon has thousands of servers: one named after it counts too (mastodon.example, example.mstdn.jp).
+const MASTODON_HOST = /(^|\.)(mastodon|mstdn)\./;
+
 const knownOf = (url: string): Known | undefined => {
   const host = hostOf(url);
-  return KNOWN.find((entry) => entry.hosts.some((candidate) => matches(host, candidate)));
+  const known = KNOWN.find((entry) => entry.hosts.some((candidate) => matches(host, candidate)));
+  return known ?? (MASTODON_HOST.test(host) ? KNOWN.find((entry) => entry.name === 'Mastodon') : undefined);
 };
 
 /** True for a URL on a social platform this template has a tile for. */

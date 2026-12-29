@@ -45,6 +45,22 @@ export const unfurl = async (url: string): Promise<Preview> => {
   };
 };
 
+/**
+ * YouTube's oEmbed answer for a video or playlist: its title and channel. Unlike the watch page, it is small and
+ * answers servers too (a build machine often gets a consent page instead of the video's meta tags).
+ */
+export const youtubeOembed = async (url: string): Promise<{ title?: string; author?: string; thumbnail?: string }> => {
+  const json = await fetchText(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(url)}`, 'application/json');
+  if (!json) return {};
+  try {
+    const data = JSON.parse(json) as { title?: unknown; author_name?: unknown; thumbnail_url?: unknown };
+    const text = (value: unknown) => (typeof value === 'string' && value.trim() ? value.trim() : undefined);
+    return { title: text(data.title), author: text(data.author_name), thumbnail: text(data.thumbnail_url) };
+  } catch {
+    return {};
+  }
+};
+
 export const hostOf = (url: string): string => {
   try {
     return new URL(url).hostname.replace(/^www\./, '');

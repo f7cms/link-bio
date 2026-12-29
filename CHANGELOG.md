@@ -2,6 +2,15 @@
 
 F7CMS shows the notes between your site's version and the new one before you update.
 
+## 2.2.0 — 2026-12-29
+
+- YouTube Music links get their own card: cover, song and artist, with a play button, like the Spotify card. Songs,
+  albums and playlists play on your page in YouTube's player.
+- GitLab and YouTube Music profile links show their own logo, and Mastodon profiles on the most used servers (or
+  any server named after Mastodon) show the Mastodon logo.
+- A video that is played from a small card now opens up so the player has room, instead of being squeezed.
+- Video titles are read more reliably, so cards no longer fall back to "Video".
+
 ## 2.1.0 — 2026-12-29
 
 - Your site can now get template updates from F7CMS. An update is built with your own content first and only goes

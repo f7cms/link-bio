@@ -2,10 +2,10 @@ import { cards, type CardContent, type CardSize } from './content';
 import { latestItem } from './feed';
 import { remoteImage } from './images';
 import { findPlace, isGoogleMapsUrl, mapLinkUrl, readGoogleMapsLink, staticMap } from './geocode';
-import { spotifyUriOf, youtubeIdOf } from './media';
+import { spotifyUriOf, youtubeIdOf, youtubeListEmbedUrl, youtubeEmbedUrl, youtubeMusicOf } from './media';
 import { isSocialUrl, platformOf, readableOnWhite, type Platform } from './platforms';
 import { isHttpUrl } from './remote';
-import { hostOf, unfurl } from './unfurl';
+import { hostOf, unfurl, youtubeOembed } from './unfurl';
 import { withBase } from './withBase';
 
 type Base = { size: CardSize | 'full'; tab: string };
@@ -16,6 +16,16 @@ export type Card = Base &
     | { kind: 'social'; url: string; label: string; title?: string; platform: Platform }
     | { kind: 'image'; image: string; title: string; url?: string }
     | { kind: 'youtube'; id: string; title: string; thumbnail?: string; url: string }
+    | {
+        kind: 'music';
+        embed: string;
+        url: string;
+        title: string;
+        artist?: string;
+        image?: string;
+        color: string;
+        logo?: string;
+      }
     | { kind: 'spotify'; uri: string; url: string; title: string; image?: string; color: string; logo?: string }
     | { kind: 'map'; label: string; image?: string; url: string }
     | { kind: 'text'; title: string; text: string }
@@ -61,7 +71,7 @@ const kindOf = (card: CardContent): Kind => {
   const url = card.url;
   if (EMAIL.test(url.replace(/^mailto:/, ''))) return 'email';
   if (isHttpUrl(url)) {
-    if (youtubeIdOf(url)) return 'youtube';
+    if (youtubeIdOf(url) || youtubeMusicOf(url)) return 'youtube';
     if (spotifyUriOf(url)) return 'spotify';
     if (isGoogleMapsUrl(url)) return 'map';
     if (isSocialUrl(url)) return 'social';
@@ -112,15 +122,39 @@ const resolveCard = async (content: CardContent): Promise<Card | null> => {
       return { ...base, kind: 'image', image, title: card.title, url: isHttpUrl(card.url) ? card.url : undefined };
     }
     case 'youtube': {
+      const music = youtubeMusicOf(card.url);
+      if (music) {
+        // Laid out like the Spotify player (a song is one row by default), but it plays in YouTube's player: YouTube
+        // Music has none of its own for other sites.
+        const watchUrl = music.id
+          ? `https://www.youtube.com/watch?v=${music.id}`
+          : `https://www.youtube.com/playlist?list=${music.list}`;
+        const info = await youtubeOembed(watchUrl);
+        const cover = music.id ? `https://i.ytimg.com/vi/${music.id}/hqdefault.jpg` : info.thumbnail;
+        const art = cover ? await remoteImage(cover, 320, { videoFrameSquare: true }) : undefined;
+        return {
+          ...base,
+          size: card.size === 'auto' ? '4x1' : base.size,
+          kind: 'music',
+          embed: music.id ? youtubeEmbedUrl(music.id) : youtubeListEmbedUrl(music.list!),
+          url: card.url,
+          title: card.title || info.title || 'YouTube Music',
+          // Songs uploaded by YouTube itself come from "<Artist> - Topic" channels.
+          artist: info.author?.replace(/ - Topic$/, ''),
+          image: art?.src,
+          color: readableOnWhite(art?.color ?? '#3f3f46'),
+          logo: platformOf('https://music.youtube.com').path,
+        };
+      }
       const id = youtubeIdOf(card.url);
       if (!id) return null;
-      const preview = card.title ? {} : await unfurl(`https://www.youtube.com/watch?v=${id}`);
+      const preview = card.title ? {} : await youtubeOembed(`https://www.youtube.com/watch?v=${id}`);
       return {
         ...base,
         kind: 'youtube',
         id,
         url: `https://www.youtube.com/watch?v=${id}`,
-        title: card.title || preview.title?.replace(/ - YouTube$/, '') || 'Video',
+        title: card.title || preview.title || 'Video',
         thumbnail: await localCopy(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`, 960),
       };
     }
