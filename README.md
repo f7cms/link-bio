@@ -63,6 +63,14 @@ Social tiles show only the platform's logo. On a wider size, a `title` appears n
 
 A `latest` card updates when the site is rebuilt. The deploy workflow rebuilds once a day when the page has one.
 
+## Updates
+
+F7CMS tells you when a new version of this template is out and shows what changed (`CHANGELOG.md`). An update
+replaces only the template's own files, listed under `template.files` in `f7cms.config.json`; your content and
+pictures stay as they are. If you changed one of those files yourself, F7CMS shows it and leaves it alone unless you
+choose otherwise. The update is built with your content on an `f7cms/update-*` branch first and goes live only if
+that build works.
+
 ## Development
 
 Requires [Bun](https://bun.sh/) and Node.js 22.12 or newer.

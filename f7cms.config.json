@@ -247,5 +247,27 @@
         }
       ]
     }
-  ]
+  ],
+  "template": {
+    "repo": "f7cms/link-bio",
+    "version": "2.1.0",
+    "files": [
+      "src/components/**",
+      "src/layouts/**",
+      "src/lib/**",
+      "src/pages/**",
+      "src/styles/**",
+      "astro.config.mjs",
+      "tsconfig.json",
+      "package.json",
+      "bun.lock",
+      ".github/workflows/deploy.yml",
+      ".gitignore",
+      ".nojekyll",
+      "f7cms.config.json",
+      "README.md",
+      "CHANGELOG.md",
+      "LICENSE"
+    ]
+  }
 }

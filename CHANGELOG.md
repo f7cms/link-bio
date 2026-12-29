@@ -1,0 +1,19 @@
+# Changelog
+
+F7CMS shows the notes between your site's version and the new one before you update.
+
+## 2.1.0 — 2026-12-29
+
+- Your site can now get template updates from F7CMS. An update is built with your own content first and only goes
+  live if that build works; your content and pictures are never touched.
+
+## 2.0.1 — 2026-12-28
+
+- Map cards accept a link copied from Google Maps and show its exact place. Pasting such a link makes a map card.
+- Social icons no longer print the platform's name next to the logo. A wider social card shows its title, if you
+  give it one.
+
+## 2.0.0 — 2026-12-28
+
+- New Link Bio: a bento grid where pasting a link makes a card (videos, songs, social profiles, maps, latest posts,
+  text, headings, pictures and email), optional tabs, a docked main button, light and dark mode.
