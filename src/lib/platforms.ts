@@ -56,6 +56,9 @@ const KNOWN: Known[] = [
   { name: 'Buy Me a Coffee', icon: 'Buymeacoffee', hosts: ['buymeacoffee.com'] },
   { name: 'Vimeo', icon: 'Vimeo', hosts: ['vimeo.com'] },
   { name: 'Etsy', icon: 'Etsy', hosts: ['etsy.com'] },
+  // A store on its own domain cannot be told apart from any website: it stays a link with its title and picture.
+  { name: 'Shopify', icon: 'Shopify', hosts: ['myshopify.com', 'shop.app'] },
+  { name: 'Gumroad', icon: 'Gumroad', hosts: ['gumroad.com'] },
   {
     name: 'Mastodon',
     icon: 'Mastodon',

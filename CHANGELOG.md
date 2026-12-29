@@ -2,6 +2,11 @@
 
 F7CMS shows the notes between your site's version and the new one before you update.
 
+## 2.6.0 — 2026-12-30
+
+- Shopify (`yourstore.myshopify.com`, `shop.app`) and Gumroad links show their own logo. A store on its own domain
+  still shows as a link with its title and picture.
+
 ## 2.5.0 — 2026-12-30
 
 - Venmo, Cash App, Revolut and GitHub Sponsors links show their own logo, next to PayPal, Ko-fi, Buy Me a Coffee and
