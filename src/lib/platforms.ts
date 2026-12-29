@@ -10,7 +10,8 @@ export type Platform = {
   path?: string;
 };
 
-type Known = { name: string; icon: string; color?: string; path?: string; hosts: string[] };
+// `under`: only links below this path (GitHub Sponsors lives on github.com), so such an entry comes before its host's.
+type Known = { name: string; icon: string; color?: string; path?: string; hosts: string[]; under?: string };
 
 // LinkedIn asked simple-icons to remove its logo; this is the path the set shipped under CC0 before that. LinkedIn's
 // brand guidelines allow its logo for linking to a LinkedIn profile.
@@ -28,6 +29,7 @@ const KNOWN: Known[] = [
   { name: 'TikTok', icon: 'Tiktok', hosts: ['tiktok.com'] },
   { name: 'Facebook', icon: 'Facebook', hosts: ['facebook.com', 'fb.com'] },
   { name: 'LinkedIn', icon: 'Linkedin', color: '#0a66c2', path: LINKEDIN_PATH, hosts: ['linkedin.com'] },
+  { name: 'GitHub Sponsors', icon: 'Githubsponsors', hosts: ['github.com'], under: '/sponsors/' },
   { name: 'GitHub', icon: 'Github', hosts: ['github.com'] },
   { name: 'GitLab', icon: 'Gitlab', hosts: ['gitlab.com'] },
   { name: 'Threads', icon: 'Threads', hosts: ['threads.net', 'threads.com'] },
@@ -47,6 +49,9 @@ const KNOWN: Known[] = [
   { name: 'Snapchat', icon: 'Snapchat', hosts: ['snapchat.com'] },
   { name: 'Patreon', icon: 'Patreon', hosts: ['patreon.com'] },
   { name: 'PayPal', icon: 'Paypal', hosts: ['paypal.me', 'paypal.com'] },
+  { name: 'Venmo', icon: 'Venmo', hosts: ['venmo.com'] },
+  { name: 'Cash App', icon: 'Cashapp', hosts: ['cash.app'] },
+  { name: 'Revolut', icon: 'Revolut', hosts: ['revolut.me'] },
   { name: 'Ko-fi', icon: 'Kofi', hosts: ['ko-fi.com'] },
   { name: 'Buy Me a Coffee', icon: 'Buymeacoffee', hosts: ['buymeacoffee.com'] },
   { name: 'Vimeo', icon: 'Vimeo', hosts: ['vimeo.com'] },
@@ -78,7 +83,16 @@ const MASTODON_HOST = /(^|\.)(mastodon|mstdn)\./;
 
 const knownOf = (url: string): Known | undefined => {
   const host = hostOf(url);
-  const known = KNOWN.find((entry) => entry.hosts.some((candidate) => matches(host, candidate)));
+  let path = '';
+  try {
+    path = new URL(url).pathname.toLowerCase();
+  } catch {
+    // Not a URL: matched by host alone.
+  }
+  const known = KNOWN.find(
+    (entry) =>
+      entry.hosts.some((candidate) => matches(host, candidate)) && (!entry.under || path.startsWith(entry.under)),
+  );
   return known ?? (MASTODON_HOST.test(host) ? KNOWN.find((entry) => entry.name === 'Mastodon') : undefined);
 };
 

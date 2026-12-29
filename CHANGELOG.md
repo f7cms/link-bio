@@ -2,6 +2,11 @@
 
 F7CMS shows the notes between your site's version and the new one before you update.
 
+## 2.5.0 — 2026-12-30
+
+- Venmo, Cash App, Revolut and GitHub Sponsors links show their own logo, next to PayPal, Ko-fi, Buy Me a Coffee and
+  Patreon.
+
 ## 2.4.0 — 2026-12-30
 
 - PayPal links (`paypal.me/yourname`) show the PayPal logo, so visitors can see where to send a payment or tip.
