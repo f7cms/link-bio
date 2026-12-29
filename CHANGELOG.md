@@ -2,6 +2,12 @@
 
 F7CMS shows the notes between your site's version and the new one before you update.
 
+## 2.2.1 — 2026-12-29
+
+- YouTube Music cards are big by default, like the editor shows: the cover fills the card and the player takes its
+  place when you press play. Cards no longer change size when played.
+- A video or YouTube Music card set to one row opens on YouTube when played: YouTube's player needs two rows.
+
 ## 2.2.0 — 2026-12-29
 
 - YouTube Music links get their own card: cover, song and artist, with a play button, like the Spotify card. Songs,

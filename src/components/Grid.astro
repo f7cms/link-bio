@@ -75,7 +75,12 @@ const isWide = (size: Card['size']) => size !== '1x1';
             ))}
 
           {card.kind === 'youtube' && (
-            <div class="body has-image media" data-embed={youtubeEmbedUrl(card.id)} data-embed-title={card.title}>
+            <div
+              class="body has-image media"
+              data-embed={youtubeEmbedUrl(card.id)}
+              data-embed-title={card.title}
+              data-open={card.url}
+            >
               {card.thumbnail && <img class="cover" src={card.thumbnail} alt="" loading="lazy" decoding="async" />}
               <button type="button" class="play" data-play aria-label={`Play: ${card.title}`}>
                 <Icon name="play" size={26} />
@@ -107,7 +112,14 @@ const isWide = (size: Card['size']) => size !== '1x1';
           )}
 
           {card.kind === 'music' && (
-            <div class="body spotify music media" data-embed={card.embed} data-embed-title={card.title} style={`--art: ${card.color}`}>
+            <div
+              class="body spotify music media"
+              data-embed={card.embed}
+              data-embed-title={card.title}
+              data-open={card.url}
+              style={`--art: ${card.color}`}
+            >
+              {card.cover && <img class="cover" src={card.cover} alt="" loading="lazy" decoding="async" />}
               {card.image && (
                 <span class="art">
                   <img src={card.image} alt="" loading="lazy" decoding="async" />
@@ -555,6 +567,39 @@ const isWide = (size: Card['size']) => size !== '1x1';
     left: 14px;
     width: auto;
     height: calc(100% - 80px);
+  }
+
+  /* Two rows: the cover is YouTube's frame at the card's full size, so pressing play swaps it for the player in place.
+     One row: the Spotify-like compact layout with the square art. */
+  .music .cover {
+    display: none;
+  }
+
+  .card:is([data-size='2x2'], [data-size='4x2']) .music {
+    padding: 16px 56px 16px 16px;
+  }
+
+  .card:is([data-size='2x2'], [data-size='4x2']) .music .cover {
+    display: block;
+  }
+
+  .card:is([data-size='2x2'], [data-size='4x2']) .music .art {
+    display: none;
+  }
+
+  .card:is([data-size='2x2'], [data-size='4x2']) .music::before {
+    position: absolute;
+    inset: 40% 0 0;
+    background: linear-gradient(var(--scrim-clear), var(--scrim));
+    content: '';
+  }
+
+  .card:is([data-size='2x2'], [data-size='4x2']) .music > :is(.stack, .brand, .spotify-play) {
+    z-index: 1;
+  }
+
+  .card:is([data-size='2x2'], [data-size='4x2']) .music .stack {
+    position: relative;
   }
 
   .music .art img {

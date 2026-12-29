@@ -99,10 +99,6 @@ const description = profile.bio || `Links from ${title}`;
     frame.allowFullscreen = true;
     media.append(frame);
     media.classList.add('playing');
-    // YouTube's player needs room to be seen (YouTube asks for at least 200 px each way): a small card opens up to a
-    // two-row, half-width card while it plays. Spotify brings its own compact player and stays as it is.
-    const card = media.closest<HTMLElement>('.card');
-    if (card && !media.hasAttribute('data-spotify') && card.dataset.size !== '4x2') card.dataset.size = '4x2';
   };
 
   type SpotifyController = { play: () => void; addListener: (event: string, fn: () => void) => void };
@@ -159,7 +155,14 @@ const description = profile.bio || `Links from ${title}`;
         return;
       }
       const media = button.closest<HTMLElement>('[data-embed]');
-      if (media?.dataset.embed) loadFrame(media, media.dataset.embed, media.dataset.embedTitle ?? '');
+      if (!media?.dataset.embed) return;
+      // YouTube's player needs room (two rows) and cards never change size: a one-row card opens the video on YouTube.
+      const size = media.closest<HTMLElement>('.card')?.dataset.size ?? '';
+      if (media.dataset.open && !['2x2', '4x2'].includes(size)) {
+        window.open(media.dataset.open, '_blank', 'noopener');
+        return;
+      }
+      loadFrame(media, media.dataset.embed, media.dataset.embedTitle ?? '');
     }),
   );
 

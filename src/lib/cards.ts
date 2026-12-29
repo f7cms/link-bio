@@ -22,7 +22,10 @@ export type Card = Base &
         url: string;
         title: string;
         artist?: string;
+        /** The square art, for a one-row card. */
         image?: string;
+        /** YouTube's own frame, for a two-row card: what its player shows when it starts. */
+        cover?: string;
         color: string;
         logo?: string;
       }
@@ -134,7 +137,6 @@ const resolveCard = async (content: CardContent): Promise<Card | null> => {
         const art = cover ? await remoteImage(cover, 320, { videoFrameSquare: true }) : undefined;
         return {
           ...base,
-          size: card.size === 'auto' ? '4x1' : base.size,
           kind: 'music',
           embed: music.id ? youtubeEmbedUrl(music.id) : youtubeListEmbedUrl(music.list!),
           url: card.url,
@@ -142,6 +144,7 @@ const resolveCard = async (content: CardContent): Promise<Card | null> => {
           // Songs uploaded by YouTube itself come from "<Artist> - Topic" channels.
           artist: info.author?.replace(/ - Topic$/, ''),
           image: art?.src,
+          cover: cover ? await localCopy(cover, 960) : undefined,
           color: readableOnWhite(art?.color ?? '#3f3f46'),
           logo: platformOf('https://music.youtube.com').path,
         };
