@@ -46,6 +46,7 @@ const KNOWN: Known[] = [
   { name: 'WhatsApp', icon: 'Whatsapp', hosts: ['wa.me', 'whatsapp.com'] },
   { name: 'Snapchat', icon: 'Snapchat', hosts: ['snapchat.com'] },
   { name: 'Patreon', icon: 'Patreon', hosts: ['patreon.com'] },
+  { name: 'PayPal', icon: 'Paypal', hosts: ['paypal.me', 'paypal.com'] },
   { name: 'Ko-fi', icon: 'Kofi', hosts: ['ko-fi.com'] },
   { name: 'Buy Me a Coffee', icon: 'Buymeacoffee', hosts: ['buymeacoffee.com'] },
   { name: 'Vimeo', icon: 'Vimeo', hosts: ['vimeo.com'] },

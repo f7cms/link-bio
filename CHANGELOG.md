@@ -2,6 +2,10 @@
 
 F7CMS shows the notes between your site's version and the new one before you update.
 
+## 2.4.0 — 2026-12-30
+
+- PayPal links (`paypal.me/yourname`) show the PayPal logo, so visitors can see where to send a payment or tip.
+
 ## 2.3.0 — 2026-12-30
 
 - Pasting an RSS or Atom feed link (such as `/rss`, `/feed` or `feed.xml`) makes a "latest post" card by itself, no
