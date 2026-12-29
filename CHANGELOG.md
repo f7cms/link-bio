@@ -2,6 +2,11 @@
 
 F7CMS shows the notes between your site's version and the new one before you update.
 
+## 2.3.0 — 2026-12-30
+
+- Pasting an RSS or Atom feed link (such as `/rss`, `/feed` or `feed.xml`) makes a "latest post" card by itself, no
+  need to pick the card type. If the feed cannot be read when the site is built, the card shows as a plain link.
+
 ## 2.2.2 — 2026-12-29
 
 - The verified badge stays right after the last word of your name, also when a long name wraps onto two lines.

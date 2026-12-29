@@ -250,7 +250,7 @@
   ],
   "template": {
     "repo": "f7cms/link-bio",
-    "version": "2.2.2",
+    "version": "2.3.0",
     "files": [
       "src/components/**",
       "src/layouts/**",

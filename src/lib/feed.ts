@@ -28,6 +28,26 @@ const attr = (xml: string, tag: string, name: string, filter?: RegExp): string |
   return undefined;
 };
 
+/**
+ * A link that is itself an RSS or Atom feed, by its address alone: `.xml`/`.rss`/`.atom` files, a `/rss`, `/feed` or
+ * `/atom` path (also `/blog/feed/`, `medium.com/feed/@someone`), or a WordPress-style `?feed=rss2`. It becomes a
+ * "latest" card on Auto. A site's home page that only advertises its feed stays a link.
+ */
+export const isFeedUrl = (url: string): boolean => {
+  try {
+    const { pathname, searchParams } = new URL(url);
+    const path = pathname.toLowerCase().replace(/\/+$/, '');
+    if (/\.(xml|rss|atom)$/.test(path)) return true;
+    const segments = path.split('/').filter(Boolean);
+    const names = ['rss', 'rss2', 'feed', 'feeds', 'atom'];
+    if (segments.length > 0 && (names.includes(segments.at(-1)!) || names.includes(segments[0]))) return true;
+    const query = (searchParams.get('feed') ?? searchParams.get('format') ?? '').toLowerCase();
+    return ['rss', 'rss2', 'atom'].includes(query);
+  } catch {
+    return false;
+  }
+};
+
 /** A page (a blog, a YouTube channel) usually advertises its feed in a <link rel="alternate">. */
 const discoverFeed = (html: string, base: string): string | undefined => {
   const href = attr(html, 'link', 'href', /type\s*=\s*["']application\/(rss|atom)\+xml["']/i);

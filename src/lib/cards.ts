@@ -1,5 +1,5 @@
 import { cards, type CardContent, type CardSize } from './content';
-import { latestItem } from './feed';
+import { isFeedUrl, latestItem } from './feed';
 import { remoteImage } from './images';
 import { findPlace, isGoogleMapsUrl, mapLinkUrl, readGoogleMapsLink, staticMap } from './geocode';
 import { spotifyUriOf, youtubeIdOf, youtubeListEmbedUrl, youtubeEmbedUrl, youtubeMusicOf } from './media';
@@ -77,6 +77,8 @@ const kindOf = (card: CardContent): Kind => {
     if (youtubeIdOf(url) || youtubeMusicOf(url)) return 'youtube';
     if (spotifyUriOf(url)) return 'spotify';
     if (isGoogleMapsUrl(url)) return 'map';
+    // Before social: a YouTube channel's feed (youtube.com/feeds/videos.xml) is a feed, not a YouTube tile.
+    if (isFeedUrl(url)) return 'latest';
     if (isSocialUrl(url)) return 'social';
     return 'link';
   }
@@ -216,7 +218,8 @@ const resolveCard = async (content: CardContent): Promise<Card | null> => {
     }
     case 'latest': {
       const item = await latestItem(card.url);
-      if (!item) return null;
+      // A feed found by its address alone that cannot be read (down, not a feed after all) is still a working link.
+      if (!item) return content.type === 'auto' ? resolveCard({ ...content, type: 'link' }) : null;
       return {
         ...base,
         kind: 'latest',
