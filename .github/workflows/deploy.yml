@@ -29,10 +29,13 @@ jobs:
       skip: ${{ steps.feeds.outputs.skip }}
     steps:
       - uses: actions/checkout@v4
-      # The daily run only matters when the page has a "latest" card.
+      # The daily run only matters when the page has a "latest" card: one picked by hand, or a feed link on Auto
+      # (`isFeedUrl` in src/lib/feed.ts). This looser match may build a day for nothing; it never skips a feed.
       - id: feeds
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ] && ! grep -q '"type": *"latest"' src/content/cards.json; then
+          if [ "${{ github.event_name }}" = "schedule" ] \
+            && ! grep -q '"type": *"latest"' src/content/cards.json \
+            && ! grep -Eiq '"url": *"[^"]*(\.xml|\.rss|\.atom|/rss|/feed|/atom|[?&]feed=|[?&]format=(rss|atom))' src/content/cards.json; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
       - if: steps.feeds.outputs.skip != 'true'

@@ -2,6 +2,11 @@
 
 F7CMS shows the notes between your site's version and the new one before you update.
 
+## 2.6.1 — 2026-12-30
+
+- A "latest post" card made from a pasted feed link (2.3.0) now updates every day too. Before, the daily update only
+  ran for cards whose type was set to "Latest video or post" by hand.
+
 ## 2.6.0 — 2026-12-30
 
 - Shopify (`yourstore.myshopify.com`, `shop.app`) and Gumroad links show their own logo. A store on its own domain
