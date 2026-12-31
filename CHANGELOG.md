@@ -2,6 +2,10 @@
 
 F7CMS shows the notes between your site's version and the new one before you update.
 
+## 2.6.2 — 2026-12-31
+
+- The sample profile that new sites start with is now Sam Rivera. Your own profile is not changed by this update.
+
 ## 2.6.1 — 2026-12-30
 
 - A "latest post" card made from a pasted feed link (2.3.0) now updates every day too. Before, the daily update only
