@@ -1,9 +1,9 @@
 {
   "items": [
-    { "url": "https://instagram.com/instagram" },
-    { "url": "https://www.youtube.com/@GitHub" },
-    { "url": "https://x.com/github" },
-    { "url": "https://www.linkedin.com/company/github" },
+    { "url": "https://f7cms.com/samrivera/instagram" },
+    { "url": "https://f7cms.com/samrivera/youtube" },
+    { "url": "https://f7cms.com/samrivera/x" },
+    { "url": "https://f7cms.com/samrivera/linkedin" },
     {
       "url": "https://astro.build",
       "title": "My portfolio",

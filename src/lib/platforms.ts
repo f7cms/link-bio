@@ -1,6 +1,7 @@
 import * as icons from 'simple-icons';
 
 import { hostOf } from './unfurl';
+import { standInOf } from './sample';
 
 export type Platform = {
   name: string;
@@ -84,7 +85,9 @@ const matches = (host: string, candidate: string): boolean => host === candidate
 // Mastodon has thousands of servers: one named after it counts too (mastodon.example, example.mstdn.jp).
 const MASTODON_HOST = /(^|\.)(mastodon|mstdn)\./;
 
-const knownOf = (url: string): Known | undefined => {
+const knownOf = (link: string): Known | undefined => {
+  // The sample person's links (f7cms.com/samrivera/github) count as the network they stand for.
+  const url = standInOf(link);
   const host = hostOf(url);
   let path = '';
   try {
@@ -104,7 +107,7 @@ export const isSocialUrl = (url: string): boolean => Boolean(knownOf(url));
 
 /** The brand of a profile URL, or a neutral tile named after the host. */
 export const platformOf = (url: string): Platform => {
-  const host = hostOf(url);
+  const host = hostOf(standInOf(url));
   const known = knownOf(url);
   if (!known) return { name: host, color: '#64748b' };
   const icon = iconSet[`si${known.icon}`];
